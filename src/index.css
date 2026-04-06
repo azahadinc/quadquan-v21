@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-market-up: #10b981;
+  --color-market-down: #ef4444;
+  --color-terminal-bg: #0a0a0a;
+  --color-terminal-surface: #141414;
+  --color-terminal-border: #262626;
+}
+
+@layer base {
+  body {
+    @apply bg-terminal-bg text-gray-100 antialiased font-sans;
+  }
+}
+
+/* Custom scrollbar for terminal look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-terminal-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-terminal-border rounded-full hover:bg-gray-700 transition-colors;
+}
